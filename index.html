@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3DBook • Con lắc đơn | Vật lý 11</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#98613c;color:#223440;font:15px/1.5 Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:hidden}
+#wood,.props{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}.props{z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 40% 25%,transparent 45%,#36140450)}
+.pencil{position:absolute;width:18px;height:315px;background:linear-gradient(90deg,#c26a19,#ffb328 25%,#ffdc64 30% 60%,#eba023 65%);left:4%;bottom:8%;transform:rotate(-14deg);box-shadow:4px 5px 6px #33160088;border-bottom:22px solid #cf6b61}
+.pencil:before{content:'';position:absolute;top:-44px;border-bottom:45px solid #f4cf96;border-inline:9px solid transparent;filter:drop-shadow(0 -6px #222)}.pencil:after{content:'';position:absolute;bottom:0;width:100%;height:24px;background:linear-gradient(90deg,#777,#eee,#888)}
+.cup{position:absolute;right:-90px;top:20%;width:180px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#381c10 30%,#804322 43%,#ca8e4a 45%,#fffce8 46%,#c3b399 51%,#fffaed 63%,#dbceb8 68%,#fff 70%);box-shadow:6px 12px 20px #32160988}
+header,footer,.row,.bar,button,label,nav{display:flex;align-items:center;gap:10px}header,footer{width:min(94%,1190px);justify-content:space-between;color:white;padding:18px 0}header{font-weight:bold;text-shadow:0 2px 4px #43190177}.brand{font:bold 28px Georgia;letter-spacing:-1px}.brand svg{width:34px;height:34px}.subject{border-left:1px solid #ffffff88;padding-left:16px;margin-left:6px;font-size:14px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0;justify-content:center}button{transition:background .16s,transform .16s}button:hover:enabled{background:#84704e20;}button:disabled{opacity:.35;cursor:default}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+header button,nav{background:#fff8e9f5;color:#233841;border-radius:30px;box-shadow:0 4px 12px #42230644,inset 0 1px white;font-size:14px;font-weight:bold;padding:11px 17px}header button:hover:enabled{background:white}.round{width:42px;height:42px;padding:0;border-radius:50%}
+main{position:relative;width:min(88%,1160px);perspective:1800px;margin:10px 0 22px;background:#183841;border-radius:13px;box-shadow:0 4px #10252b,1px 14px 14px #351d1177,10px 26px 45px #30150077;padding:7px 10px 16px}
+#book{display:grid;grid-template-columns:1fr 1fr;position:relative;transform:rotateX(3deg);perspective:1800px}
+article{position:relative;min-width:0;background:linear-gradient(90deg,#fff9eb,#fffcf2 76%,#f9f3e5 91%,#c8baa2);border-radius:6px 24px 1px 5px;box-shadow:0 2px #cdbfa5,0 4px #f8eed6,0 5px #bcae94,0 8px #f4e8cd,0 10px #ac997a;display:flex;flex-direction:column;padding:24px clamp(25px,3.5vw,52px) 16px;gap:15px}
+.right{background:linear-gradient(90deg,#b6a68e,#f7efde 7%,#fffbef 24%,#fff9eb);border-radius:24px 6px 5px 1px}
+.right:before{content:'';position:absolute;top:-10px;right:9%;background:linear-gradient(90deg,#ae3722,#db5737 55%,#b83b24);width:29px;height:64px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.bar{justify-content:space-between;border-bottom:1px solid #d8ccb6;color:#756c5b;padding-bottom:10px;font:italic 15px Georgia}.right .bar{padding-right:45px}
+small,.cap{font:bold 11px/1.45 Arial;letter-spacing:1.5px;text-transform:uppercase;color:#a44b29}.cap{display:flex;align-items:center;gap:8px}.cap:before{content:'';height:2px;width:26px;background:#b45731}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,'Times New Roman',serif}h1{font-size:clamp(36px,3.7vw,53px);line-height:1.14;letter-spacing:-1.2px;color:#163e40;margin:5px 0 10px}p{font:18px/1.5 Georgia,'Times New Roman',serif;color:#423b33}
+.formula{background:#eaf0e6;border-left:3px solid #317b70;border-radius:2px 10px 10px 2px;padding:13px 18px;display:grid;gap:6px;color:#174e48;font-size:14px}.formula b{font:italic 29px Georgia}.formula small{color:#29736a}
+h3{font-size:20px;margin:6px 0 10px}.choice{width:100%;border:1px solid #d8cdb7;border-radius:8px;justify-content:start;padding:7px 12px;margin:6px 0;background:#ffffff65;text-align:left}.choice span{background:#eee8d9;color:#514e42;border-radius:50%;width:25px;line-height:25px;text-align:center;font-weight:bold;font-size:13px}.ok{background:#d9efda;border-color:#64986a}.bad{background:#ffe5d4;border-color:#da885d}
+.end{margin-top:auto;display:flex;justify-content:space-between;color:#827866;font:italic 14px Georgia}.end b{font-style:normal}
+.scene{position:relative;flex:1;min-height:285px;margin:0 -5%;overflow:hidden}#lab{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}#lab:active{cursor:grabbing}
+#camera{position:absolute;right:3%;top:0;color:#496863;border:1px solid #d3cebb;background:#fffbefcc;font-size:12px;border-radius:18px;padding:6px 10px}
+.stats{justify-content:space-around;border-block:1px solid #dfd4c1;padding:10px 0;text-align:center}.stats div{flex:1;font-size:13px;color:#706650}.stats div+div{border-left:1px solid #dfd4c1}.stats b{display:block;color:#165a54;font: bold 22px Georgia}
+label{font-size:14px;font-weight:bold;justify-content:space-between}output{color:#15665b}input{width:100%;accent-color:#17695f;margin:8px 0 0;cursor:pointer}.primary{background:#165c55;color:white;padding:12px 18px;border-radius:24px;font-weight:bold;flex:1}.primary:hover:enabled{background:#22766b}.tools{justify-content:center}.tools .round,select{border:1px solid #cfc4ad}select{border-radius:22px;padding:10px;font-weight:bold;font-size:14px}
+footer{justify-content:center;padding:6px 0 18px}nav{padding:4px 9px;gap:5px}#where{min-width:148px}.dots{justify-content:center;gap:5px;margin-top:5px}.dots i{width:7px;height:7px;border-radius:8px;background:#d5cbb8}.dots i.on{width:21px;background:#197167}
+dialog{width:min(430px,94%);border:0;border-radius:15px;background:#fffaf0;color:inherit;padding:26px}dialog::backdrop{background:#13212388}dialog .row{justify-content:space-between}dialog button.choice{padding:14px}#feedback{font-size:14px;color:#165c55;font-weight:bold}
+.leaf{position:absolute;inset:0 0 0 50%;transform-origin:left;z-index:5;background:linear-gradient(90deg,#d0bda1,#fffbef 20%,#eee6d3 70%,#fffdf5);box-shadow:0 10px 35px #41341e40;border-radius:8px;pointer-events:none}
+@media(max-width:1000px){main{width:96%}article{padding:20px 25px 15px}.props{display:none}.tools{gap:5px}.primary{padding:12px}}
+@media(max-width:760px){#book{display:block;transform:none}main{margin:0 0 12px;padding:5px 5px 12px}article,.right{background:#fffaef;border-radius:5px;padding:18px;gap:13px}.right{margin-top:12px}.subject,header button span{display:none}header button{padding:9px}header .row{gap:4px}.brand{font-size:24px}header{padding:12px 0}.scene{min-height:310px}footer{position:sticky;bottom:0;z-index:6;padding:6px 0}.leaf{inset:0}p{font-size:17px}.tools{flex-wrap:wrap}.primary{white-space:nowrap}#where{min-width:126px}}
+[hidden]{display:none}
+@media(min-width:761px) and (max-height:890px){
+header{padding:8px 0}main{margin:3px 0 12px}article{padding-block:14px 10px;gap:9px}
+h1{font-size:40px;margin:3px 0 6px}p{font-size:17px;line-height:1.4}.formula{padding:9px 14px;gap:2px}.formula b{font-size:26px}h3{line-height:1.25;font-size:18px;margin:4px 0 6px}.choice{padding:5px 10px;margin:4px 0}.stats{padding:6px 0}footer{padding:3px 0 8px}.scene{min-height:225px}
+}
+</style>
+<canvas id="wood"></canvas><div class="props"><div class="pencil"></div><div class="cup"></div></div>
+<header><div class="brand row"><em data-i="book"></em>3DBook <span class="subject">Vật lý 11</span></div><div class="row"><button onclick="showMenu()" data-i="list"><span>Mục lục</span></button><button title="Mã thí nghiệm" onclick="toggle(false);$('editor').showModal()" data-i="code"><span>Mã thí nghiệm</span></button><button id="voice"  class="round" data-i="sound" title="Đọc bài"></button><button id="full" class="round" data-i="expand" title="Toàn màn hình"></button></div></header>
+<main><div id="book">
+<article><div class="bar"><small>Vật lý 11</small>Chương I · Dao động</div><div id="lesson"></div><div class="formula" id="rule"></div><section id="quiz"></section><div class="end"><b id="leftNum"></b>Dao động cơ</div></article>
+<article class="right"><div class="bar"><small>Thí nghiệm 3D</small>Con lắc đơn</div>
+<div class="scene"><canvas id="lab" aria-label="Mô hình con lắc đơn, kéo để xoay góc nhìn"></canvas><button id="camera" data-i="cube" title="Đặt lại góc nhìn">Kéo để xoay</button></div>
+<div class="row stats"><div>Chu kỳ T<b id="period"></b></div><div>Góc lệch α<b id="angle"></b></div><div>Thời gian<b id="time"></b></div></div>
+<div><label for="length">Chiều dài dây (ℓ) <output id="len"></output></label><input id="length" type="range" min="25" max="200" step="5" value="100"></div>
+<div class="row tools"><button class="primary" id="play"></button><button class="round" id="step" data-i="step" title="Tiến 0,05 giây"></button><button class="round" id="reset" data-i="reset" title="Đặt lại"></button><select id="speed" aria-label="Tốc độ"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<div class="end"><span>g = 9,81 m/s² · Bỏ qua ma sát</span><b id="rightNum"></b></div></article>
+</div></main>
+<footer><nav><button class="round" id="prev" data-i="back" title="Trang trước"></button><button onclick="showMenu()"><div id="where"></div></button><button class="round" id="next" data-i="next" title="Trang sau"></button></nav></footer>
+<dialog id="menu"><div class="row"><h2>Mục lục</h2><button class="round" data-i="close" title="Đóng" onclick="this.closest('dialog').close()"></button></div><div id="items"></div></dialog>
+<dialog id="editor">
+<div class="row"><h2>Mã thí nghiệm</h2><button class="round" data-i="close" title="Đóng" onclick="$('editor').close()"></button></div>
+<p>Nhập mỗi lệnh trên một dòng. Dùng mét và dấu chấm thập phân, từ 0.25 đến 2.00, bước 0.05.</p>
+<textarea id="code" aria-label="Các lệnh đo chu kỳ" spellcheck="false" rows="5" style="width:100%;background:#16383b;color:#fffadf;padding:14px;font:16px/1.6 monospace;border-radius:10px;margin:15px 0">do_chu_ky(0.50)
+do_chu_ky(1.00)
+do_chu_ky(2.00)</textarea>
+<button class="primary" id="run">Chạy và so sánh</button>
+<div id="results" aria-live="polite"></div>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const paths={code:'M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21',book:'M12 6Q7 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q17 2 12 6V21',list:'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',expand:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15',sound:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19',cube:'M12 2L22 7V17L12 22L2 17V7ZM2 7L12 12L22 7M12 12V22',step:'M5 4L16 12L5 20ZM19 4V20',reset:'M3 10A9 9 0 1 1 5 18M3 4V10H9',next:'M9 5L16 12L9 19',back:'M15 5L8 12L15 19',close:'M5 5L19 19M5 19L19 5',play:'M6 4L19 12L6 20Z',pause:'M8 5V19M16 5V19'};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.i)));
+const wood=$('wood'),w=wood.getContext('2d');wood.width=1800;wood.height=1100;
+for(let y=0;y<1100;y+=137){
+ let g=w.createLinearGradient(0,y,0,y+137);
+ ['#70412a','#edbc85','#c78b55','#bc7f50','#9d613b'].forEach((c,i)=>g.addColorStop([0,.024,.14,.95,1][i],c));
+ w.fillStyle=g;w.fillRect(0,y,1800,137);
+ for(let j=0;j<580;j++){
+ let h=y+Math.random()*137,x=Math.random()*2100-600;
+ w.beginPath();w.moveTo(x,h);w.bezierCurveTo(x+250,h+Math.random()*9,x+480,h-8,x+Math.random()*1100,h);
+ w.strokeStyle=Math.random()<.5?'#57230012':'#fff5bf19';w.lineWidth=Math.random()*1.6;w.stroke()
+ }}
+const pages=[
+['Khám phá','Con lắc đơn','Một quả nặng nhỏ treo ở đầu dây nhẹ, không dãn. Kéo quả nặng lệch khỏi phương thẳng đứng rồi thả nhẹ, nó sẽ dao động qua lại quanh vị trí cân bằng.',
+'Chu kỳ dao động nhỏ','T ≈ 2π √(ℓ / g)','T là thời gian để vật thực hiện một dao động toàn phần. Chiều dài ℓ tính bằng mét.',
+'Nếu tăng chiều dài dây lên 4 lần, chu kỳ thay đổi thế nào?',['Tăng 2 lần','Tăng 4 lần','Không đổi'],0,'Vì √4 = 2. Hãy thử đổi chiều dài từ 0,50 m lên 2,00 m.'],
+['Thực hành','Đo một chu kỳ','Đặt dây dài 1 m và chọn tốc độ 0,25×. Bấm Bắt đầu, quan sát lúc vật qua vị trí cân bằng lần đầu rồi trở về điểm thả. Dùng nút tiến từng bước để đọc thời gian chính xác hơn.',
+'Góc lệch theo thời gian','α ≈ α₀ cos(2πt / T)','Mô hình dùng góc thả α₀ = 10°. Mỗi bước tiến thêm 0,05 s. Thay đổi chiều dài sẽ đưa vật về điểm thả.',
+'Vật qua vị trí cân bằng lần đầu sau bao lâu?',['Sau nửa chu kỳ','Sau một chu kỳ','Sau một phần tư chu kỳ'],2,'Tại t = T/4, cos(π/2) = 0. Với dây 1 m, thời gian này gần 0,50 s.'],
+['Vận dụng','Đồng hồ quả lắc','Muốn quả lắc đi từ biên này đến biên kia trong đúng một giây, ta cần chọn chiều dài dây bao nhiêu? Hãy tính trước, sau đó điều chỉnh dây để kiểm tra.',
+'Từ chu kỳ đến chiều dài','ℓ ≈ g (T / 2π)²','Đi từ biên này sang biên kia mất nửa chu kỳ. Hãy dùng T = 2 s và g = 9,81 m/s².',
+'Chiều dài nào cho kết quả gần nhất?',['0,25 m','1,00 m','2,00 m'],1,'Tính được ℓ ≈ 0,994 m. Với dây 1 m, chu kỳ xấp xỉ 2,006 s.']
+];
+let page=0,answers=[],flipping=false;
+function render(){
+ const [topic,title,body,name,formula,note,q,choices,correct,why]=pages[page];
+ $('lesson').innerHTML='<div class="cap">Bài 01 &nbsp; / &nbsp; '+topic+'</div><h1>'+title+'</h1><p>'+body+'</p>';
+ $('rule').innerHTML='<small>'+name+'</small><b>'+formula+'</b>'+note;
+ $('quiz').innerHTML='<small>'+(page?'Kiểm tra nhanh':'Dự đoán trước khi xem')+'</small><h3>'+q+'</h3><div id="choices"></div><div id="feedback" role="status"></div>';
+ choices.forEach((s,i)=>{
+ let b=document.createElement('button');b.className='choice';b.innerHTML='<span>'+'ABC'[i]+'</span>'+s;
+ b.onclick=()=>{answers[page]=i;grade()};$('choices').append(b)
+ });
+ function grade(){const a=answers[page];if(a==null)return;
+ [...$('choices').children].forEach((b,i)=>b.className='choice'+(i===a?(i===correct?' ok':' bad'):''));
+ $('feedback').textContent=a===correct?'Chính xác! '+why:'Chưa đúng. Hãy xem lại công thức và thử lại.'}
+ grade();$('leftNum').textContent=page*2+1;$('rightNum').textContent=page*2+2;
+ $('where').innerHTML=topic+' · '+(page+1)+'/3<div class="row dots">'+pages.map((_,i)=>'<i class="'+(page===i?'on':'')+'"></i>').join('')+'</div>';
+ $('prev').disabled=!page;$('next').disabled=page===2;
+}
+function turn(n){
+ if(n<0||n>=pages.length||flipping||n===page)return;
+ stopVoice();flipping=true;let f=document.createElement('div');f.className='leaf';$('book').append(f);
+ const d=matchMedia('(prefers-reduced-motion: reduce)').matches?0:650;
+ let anim=f.animate([0,45,95,145,180].map(a=>({transform:'rotateY('+(-a)+'deg) skewY('+Math.sin(a*Math.PI/180)*-4+'deg)',filter:'brightness('+(1-.25*Math.sin(a*Math.PI/180))+')'})),{duration:d,direction:n>page?'normal':'reverse',easing:'ease-in-out'});
+ setTimeout(()=>{page=n;render();if(innerWidth<=760)scrollTo(0,0)},d/2);
+ anim.onfinish=()=>{f.remove();flipping=false}
+}
+$('prev').onclick=()=>turn(page-1);$('next').onclick=()=>turn(page+1);
+function showMenu(){$('items').replaceChildren();pages.forEach(([s,t],i)=>{let b=document.createElement('button');b.className='choice';b.textContent=(i*2+1)+'–'+(i*2+2)+'   ·   '+s+' — '+t;b.onclick=()=>{$('menu').close();turn(i)};$('items').append(b)});$('menu').showModal()}
+document.onkeydown=e=>{if($('editor').open||$('menu').open||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')turn(page+1);if(e.key==='ArrowLeft')turn(page-1)};
+let start;
+$('book').ontouchstart=e=>{start=e.target.closest('button,input,canvas,select')?null:e.touches[0]};
+$('book').ontouchend=e=>{if(!start)return;let p=e.changedTouches[0],dx=p.clientX-start.clientX;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(p.clientY-start.clientY)*1.6)turn(page-Math.sign(dx));start=null};
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+if(!document.fullscreenEnabled)$('full').remove();
+function stopVoice(){window.speechSynthesis?.cancel();$('voice').innerHTML=icon('sound')}
+if(!window.speechSynthesis)$('voice').hidden=true;
+$('voice').onclick=()=>{
+ if(speechSynthesis.speaking)return stopVoice();
+ const p=pages[page],u=new SpeechSynthesisUtterance([p[1],p[2],p[7],...p[8]].join('. '));u.lang='vi-VN';u.rate=.92;
+ u.onend=()=>{$('voice').innerHTML=icon('sound')};u.onerror=()=>{stopVoice();$('feedback').textContent='Không phát được giọng đọc. Hãy kiểm tra giọng tiếng Việt trên thiết bị.'};
+ speechSynthesis.speak(u);$('voice').innerHTML=icon('close')
+};
+render();
+// Project the stand and bob from world space onto the page.
+const canvas=$('lab'),c=canvas.getContext('2d'),pi=Math.PI;
+let yaw=.38,pitch=.24,t=0,L=1,T,playing=false,drag,dirty=true;
+const fmt=(v,n=2)=>v.toFixed(n).replace('.',',');
+const navy=['#102931','#376474','#81a3a6','#254550','#112931'],gold=['#703811','#e39630','#fff1a0','#d58a23','#804013'];
+function draw(a){
+ const W=canvas.clientWidth,H=canvas.clientHeight,r=Math.min(2,devicePixelRatio||1);
+ if(canvas.width!==Math.round(W*r)||canvas.height!==Math.round(H*r)){canvas.width=Math.round(W*r);canvas.height=Math.round(H*r)}
+ const scale=Math.min(W/470,H/(323+Math.abs(yaw)*40+pitch*74));c.setTransform(r*scale,0,0,r*scale,r*W/2,r*H/2-(11+pitch*20)*r*scale);c.clearRect(-W/scale,-H/scale,2*W/scale,2*H/scale);
+ function P(x,y,z=0){
+ const X=x*Math.cos(yaw)-z*Math.sin(yaw),Z=x*Math.sin(yaw)+z*Math.cos(yaw),k=1000/(1000-Z*Math.cos(pitch)-y*Math.sin(pitch));
+ return [X*k,(Z*Math.sin(pitch)-y*Math.cos(pitch))*k+7]
+ }
+ function line(u,v,color,width=1,dash=[]){c.beginPath();c.setLineDash(dash);c.moveTo(...u);c.lineTo(...v);c.strokeStyle=color;c.lineWidth=width;c.stroke();c.setLineDash([])}
+ function rod(u,v,size,palette=navy){
+ let dx=v[0]-u[0],dy=v[1]-u[1],m=size/2/Math.hypot(dx,dy),x=dy*m,y=-dx*m;
+ let g=c.createLinearGradient(u[0]-x,u[1]-y,u[0]+x,u[1]+y);palette.forEach((s,i)=>g.addColorStop(i/4,s));line(u,v,g,size)
+ }
+ function poly(v,color){c.beginPath();v.forEach(p=>c.lineTo(...p));c.closePath();c.fillStyle=color;c.fill();c.lineWidth=.7;c.strokeStyle='#17323c';c.stroke()}
+ function sphere([x,y],s){
+ let g=c.createRadialGradient(x-s*.4,y-s*.55,0,x,y,s);
+ ['#ffffec','#ffe488','#efa632','#ac5c0c','#713008','#d69932'].forEach((v,i)=>g.addColorStop([0,.16,.39,.69,.88,1][i],v));c.fillStyle=g;c.beginPath();c.arc(x,y,s,0,2*pi);c.fill()
+ }
+ const corners=y=>[P(-166,y,-62),P(166,y,-62),P(166,y,62),P(-166,y,62)],B=corners(-115),D=corners(-130);
+ c.save();c.shadowColor='#46270d66';c.shadowBlur=18*r;c.shadowOffsetY=9*r;poly(D,'#172e33');c.restore();
+ for(let i of [1,2,3,0]){let j=(i+1)%4;if(i===2||i===(yaw>=0?1:3))poly([B[i],B[j],D[j],D[i]],'#18343a')}
+ let top=c.createLinearGradient(-150,-50,100,160);top.addColorStop(0,'#94b6b1');top.addColorStop(1,'#37676a');poly(B,top);
+ for(let i=-14;i<=14;i++)line(P(i*10,-114,52),P(i*10,-114,i%5?43:35),'#f5e7bd',1.35);
+ for(let x of [-139,139]){
+ rod(P(x,-114,-32),P(x,-114,32),13);rod(P(x,-114,0),P(x,126,0),12);
+ rod(P(x,-114,0),P(x,-98,0),22,gold);rod(P(x,105,0),P(x,127,0),19,gold);
+ }
+ rod(P(-153,125),P(153,125),14);rod(P(0,125,-9),P(0,125,10),23,gold);
+ const l=202*L/2,origin=P(0,121),bob=q=>P(l*Math.sin(q),121-l*Math.cos(q)),pos=bob(a),limit=pi/18;
+
+ line(origin,P(0,-111),'#566567',1.3,[5,4]);
+ for(let q of [-limit,limit])line(origin,bob(q),'#ae704d99',1.4,[4,4]);
+ c.beginPath();for(let q=-limit;q<=limit+.002;q+=.003)c.lineTo(...bob(q));c.strokeStyle='#cf622c';c.lineWidth=2;c.stroke();
+ let shadow=P(l*Math.sin(a),-113);c.beginPath();c.ellipse(...shadow,22,5,0,0,2*pi);c.fillStyle='#13273155';c.fill();
+ line(origin,pos,'#3a3021',2.4);sphere(origin,5);sphere(pos,18);
+ c.font='italic 17px Georgia';c.fillStyle='#923f20';c.textAlign='right';c.fillText('ℓ = '+fmt(L)+' m',-31,origin[1]+l*.49);line([-28,origin[1]+l*.49-5],[(pos[0])/2,origin[1]+l*.49-5],'#91502e',1,[2,3]);
+ c.textAlign='left';c.fillStyle='#285d59';c.fillText('α₀ = 10°',35,-66);
+}
+function toggle(v){playing=v;$('play').innerHTML=icon(v?'pause':'play')+(v?'Tạm dừng':'Bắt đầu')}
+function init(){toggle(false);L=+$('length').value/100;T=2*pi*Math.sqrt(L/9.81);$('len').textContent=fmt(L)+' m';$('period').textContent=fmt(T,3)+' s';t=0;dirty=true}
+$('length').oninput=init;$('play').onclick=()=>toggle(!playing);$('step').onclick=()=>{toggle(false);t+=.05;dirty=true};
+$('reset').onclick=()=>{init();$('camera').click()};$('camera').onclick=()=>{yaw=.38;pitch=.24;dirty=true};
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
+canvas.onpointermove=e=>{if(!drag)return;yaw=Math.max(-.95,Math.min(.95,drag[2]+(e.clientX-drag[0])*.009));pitch=Math.max(.12,Math.min(.48,drag[3]+(e.clientY-drag[1])*.005));dirty=true};
+canvas.onlostpointercapture=()=>drag=null;
+new ResizeObserver(()=>dirty=true).observe(canvas);
+let last=performance.now();
+function frame(now){
+ if(playing)t+=Math.min(.1,(now-last)/1000)*Number($('speed').value);last=now;
+ if(playing||dirty){
+ let angle=10*Math.cos(2*pi*t/T);$('angle').textContent=fmt(angle,1)+'°';$('time').textContent=fmt(t)+' s';draw(angle*pi/180);dirty=false
+ }
+ requestAnimationFrame(frame)
+}
+function measure(data){
+ const lines=data.trim().split(/\r?\n/);
+ if(lines.length>30)return 'Mỗi lượt tối đa 30 lệnh.';
+ const rows=[];
+ for(const [i,line] of lines.entries()){
+ const match=/^do_chu_ky\((\d+(?:\.\d{1,2})?)\)$/.exec(line.trim());
+ const l=match?Number(match[1]):0;
+ if(l<.25||l>2||Math.round(l*100)%5)return 'Kiểm tra dòng '+(i+1)+'. Ví dụ hợp lệ là do_chu_ky(0.50).';
+ rows.push([l,2*Math.PI*Math.sqrt(l/9.81)])
+ }
+ return rows
+}
+function results(rows){
+ const box=$('results');box.replaceChildren();
+ if(typeof rows==='string'){box.textContent=rows;return}
+ box.textContent='Chọn một kết quả để xem mô phỏng.';
+ for(const [l,period] of rows){
+ let b=document.createElement('button');b.className='choice';b.textContent=fmt(l)+' m   →   '+fmt(period,3)+' s';
+ b.onclick=()=>{$('length').value=Math.round(l*100);init();$('editor').close();canvas.scrollIntoView({block:'center'});toggle(true)};
+ box.append(b)
+ }
+}
+$('run').onclick=()=>{
+ const data=$('code').value;
+ let url;
+ try{
+ url=URL.createObjectURL(new Blob([measure.toString(),'\nonmessage=e=>postMessage(measure(e.data))'],{type:'text/javascript'}));
+ const worker=new Worker(url);
+ worker.onmessage=e=>{results(e.data);worker.terminate();URL.revokeObjectURL(url)};
+ worker.onerror=()=>{worker.terminate();URL.revokeObjectURL(url);results(measure(data))};
+ worker.postMessage(data)
+ }catch{if(url)URL.revokeObjectURL(url);results(measure(data))}
+};
+init();requestAnimationFrame(frame);
+</script></html>
