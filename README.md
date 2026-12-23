@@ -1,8 +1,20 @@
-# 3DBook · Vật lý 11
+# 3DBook · Sách tương tác tiếng Việt
 
-Sách tương tác tiếng Việt cho bài **Con lắc đơn**. Tải index.html rồi mở trong trình duyệt, không cần cài thư viện hay chạy máy chủ. Giọng đọc tiếng Việt tùy thuộc trình duyệt và thiết bị.
+[Mở Địa lý 10](https://cryptofundsasia-code.github.io/3DBook/#dia-ly) · [Mở Vật lý 11](https://cryptofundsasia-code.github.io/3DBook/#vat-ly)
 
-## Gợi ý lên lớp
+Chọn môn ở góc trên bên trái hoặc mở Mục lục. Tải index.html và mở trực tiếp để học ngoại tuyến. Giọng đọc tùy trình duyệt và thiết bị.
+
+## Địa lý 10 · Chuyển động của Trái Đất
+
+1. **Ngày và đêm** — Theo dõi chấm đỏ ở Việt Nam trong 24 giờ tính từ giữa trưa. Góc nhìn từ cực Bắc vẫn hiển thị chấm đỏ khi điểm quan sát bị khuất trên địa cầu. Mỗi bước bằng 1 giờ.
+2. **Quỹ đạo** — Kéo thanh vị trí từ 0° đến 360° hoặc bấm Bắt đầu. Mốc 0° ứng với xuân phân. Mỗi bước bằng 1/48 vòng.
+3. **Các mùa** — Chọn 22/6 và 22/12, so sánh ánh sáng ở hai cực. Tên mùa theo Bắc bán cầu.
+
+Mô hình giáo khoa dùng quỹ đạo tròn chiếu nghiêng, tốc độ góc đều và ngày phân, chí gần đúng. Hình phóng to bên phải minh họa vùng chiếu sáng với cực Bắc hướng lên. Kích thước và khoảng cách không theo tỉ lệ.
+
+Đường bờ giản lược từ [Natural Earth 1:110m](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) thuộc phạm vi công cộng. Phông [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) nhúng dạng WOFF2 qua Fontsource, giấy phép SIL OFL 1.1 nằm cuối index.html.
+
+## Vật lý 11 · Con lắc đơn
 
 1. **Khám phá** — Cho học sinh dự đoán chu kỳ khi tăng chiều dài dây gấp bốn lần. Mở Mã thí nghiệm và nhấn Chạy và so sánh.
 2. **Thực hành** — Chọn kết quả 1 m, kéo mô hình để xoay. Đặt lại, chọn tốc độ 0,25× và theo dõi góc lệch. Mỗi lần nhấn nút tiến sẽ dừng hoạt ảnh và cộng 0,05 s.
